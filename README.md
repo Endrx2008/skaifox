@@ -1,4 +1,4 @@
-# skaifox — SKAI for Firefox
+# skaifox: SKAI for Firefox
 
 A Firefox add-on of [Skorpion OS](https://github.com/Endrx2008/skorpion_os): **SKAI** in a sidebar that
 can search the web, open and read pages and run small workflows of tabs for you.

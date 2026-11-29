@@ -1,4 +1,4 @@
-# skaifox — SKAI per Firefox
+# skaifox: SKAI per Firefox
 
 Un componente aggiuntivo di Firefox per [Skorpion OS](https://github.com/Endrx2008/skorpion_os): **SKAI** in
 una barra laterale che cerca sul web, apre e legge pagine ed esegue piccole sequenze di schede al posto

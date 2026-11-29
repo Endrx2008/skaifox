@@ -1,4 +1,4 @@
-# skaifox-memory — SKAI for Firefox and SKAI_ Memory
+# skaifox-memory: SKAI for Firefox and SKAI_ Memory
 
 SKAI_ Memory (`/var/lib/skai/SKAI_ Memory`, installed with **sk_notes**) is the memory shared by every SKAI
 app. A Firefox add-on cannot read files on its own, so it uses this small program, a *native messaging

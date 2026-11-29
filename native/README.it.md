@@ -1,4 +1,4 @@
-# skaifox-memory — SKAI per Firefox e SKAI_ Memory
+# skaifox-memory: SKAI per Firefox e SKAI_ Memory
 
 SKAI_ Memory (`/var/lib/skai/SKAI_ Memory`, installata con **sk_notes**) è la memoria condivisa da tutte le
 app SKAI. Un componente aggiuntivo di Firefox non può leggere file da solo, quindi usa questo piccolo
