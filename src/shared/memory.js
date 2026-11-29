@@ -6,18 +6,34 @@
 // messaging host "skaifox_memory", package skaifox-memory), which uses the library installed by sk_notes.
 // Before an answer: what the other SKAI apps know about the message goes into the prompt.
 // After an answer: a short record of the exchange goes into this add-on's notes (plugins/skaifox/).
-// Every failure is swallowed: without the host or the memory SKAI works exactly as before.
+// Every failure is swallowed: without the host or the memory SKAI works exactly as before (a missing host
+// is said once in the panel).
 
 const SKAI_MEMORY_HOST    = "skaifox_memory";
 const SKAI_MEMORY_TIMEOUT = 8000;   // the recall must never hold up an answer for long
 
 let skaiMemoryOff = false;          // set once the host is missing: no more attempts until restart
 
+/** Tell the user, once ever, that the memory host is missing (the note is kept only if the panel got it). */
+async function skaiMemoryHostMissing() {
+  try {
+    const { skaiMemoryHostWarned } = await browser.storage.local.get("skaiMemoryHostWarned");
+    if (skaiMemoryHostWarned) return;
+    const shown = await browser.runtime.sendMessage({ type: "MEMORY_HOST_MISSING", message: t("memoryHostMissing") });
+    if (shown === true) await browser.storage.local.set({ skaiMemoryHostWarned: true });
+  } catch (e) {
+    // no panel open to show it: try again next time
+  }
+}
+
 function skaiMemoryCall(request, timeoutMs = SKAI_MEMORY_TIMEOUT) {
   if (skaiMemoryOff) return Promise.resolve(null);
   const call = browser.runtime.sendNativeMessage(SKAI_MEMORY_HOST, request).catch(err => {
     // "No such native application" = skaifox-memory is not installed: stop trying.
-    if (/native application|not found|No such/i.test(String(err && err.message))) skaiMemoryOff = true;
+    if (/native application|not found|No such/i.test(String(err && err.message))) {
+      skaiMemoryOff = true;
+      skaiMemoryHostMissing();
+    }
     console.info("[SKAI] SKAI_ Memory not used:", err && err.message);
     return null;
   });

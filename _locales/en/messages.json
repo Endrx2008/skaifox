@@ -118,5 +118,8 @@
   },
   "errTimeout": {
     "message": "Timeout: Ollama does not answer"
+  },
+  "memoryHostMissing": {
+    "message": "SKAI_ Memory is not connected: install the package skaifox-memory (skaifox release) so SKAI can share what it learns with the other SKAI apps. This note is shown only once."
   }
 }

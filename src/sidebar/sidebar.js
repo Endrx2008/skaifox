@@ -99,6 +99,9 @@ browser.runtime.onMessage.addListener((msg) => {
       finalizeStreamingBubble(msg.text);
       setLoading(false);
       break;
+    case "MEMORY_HOST_MISSING":
+      addSystemNote(msg.message);
+      return Promise.resolve(true);   // tells memory.js the note was shown
     case "AI_ERROR":
       clearSlowNotice();
       if (msg.aborted) {

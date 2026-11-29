@@ -47,7 +47,7 @@ short record of the exchange in its own notes (`plugins/skaifox/`), which the ot
 A Firefox add-on cannot read files by itself, so this needs the small package **skaifox-memory**
 (`skaifox-memory_<version>_all.deb` in the release, `packaging/arch/PKGBUILD` for Arch, or
 `sudo sh native/install.sh`): see [native/README.md](native/README.md). To write in the memory the user must
-be in the group `skai`. Without the package or without sk_notes the add-on works exactly as before.
+be in the group `skai`. Without the package or without sk_notes the add-on works exactly as before; a missing package is said once in the panel.
 
 ## Development
 

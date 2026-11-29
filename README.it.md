@@ -49,7 +49,7 @@ appunto dello scambio nelle sue note (`plugins/skaifox/`), che le altre app poss
 Un componente di Firefox non può leggere file da solo, quindi serve il piccolo pacchetto **skaifox-memory**
 (`skaifox-memory_<versione>_all.deb` nella release, `packaging/arch/PKGBUILD` per Arch, oppure
 `sudo sh native/install.sh`): vedi [native/README.md](native/README.md). Per scrivere nella memoria l'utente
-deve essere nel gruppo `skai`. Senza il pacchetto o senza sk_notes il componente funziona come prima.
+deve essere nel gruppo `skai`. Senza il pacchetto o senza sk_notes il componente funziona come prima; se manca il pacchetto lo dice una volta nel pannello.
 
 ## Sviluppo
 

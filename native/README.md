@@ -16,7 +16,7 @@ host*: Firefox starts it when the add-on `skai@skorpion` needs the memory.
 Install: the `skaifox-memory_<version>_all.deb` of the release (Debian), `packaging/arch/PKGBUILD` (Arch), or
 `sudo sh native/install.sh` from a checkout. To write in the memory the user must be in the group `skai`
 (`sudo usermod -aG skai <user>`, then log in again). Without the host or without sk_notes the add-on works
-exactly as before, just without the shared memory.
+exactly as before, just without the shared memory (when the host is missing the panel says so once).
 
 Protocol (one request, one answer): `{"op":"ping"}`, `{"op":"recall","query":…}` → `{"text":…}`,
 `{"op":"remember","question":…,"reply":…}` → `{"saved":true|false}`.
