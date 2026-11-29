@@ -4,13 +4,20 @@ Un componente aggiuntivo di Firefox per [Skorpion OS](https://github.com/Endrx20
 una barra laterale che cerca sul web, apre e legge pagine ed esegue piccole sequenze di schede al posto
 tuo. *English: [README.md](README.md).*
 
+## Versioni in Skorpion OS
+
+Skorpion OS include questo componente aggiuntivo, ma ogni ISO contiene la versione pronta nel momento in cui è stata creata,
+quindi quella di questo repository può essere più recente. Gli aggiornamenti arrivano in Skorpion OS con
+la versione successiva; puoi anche installare tu l'ultima release in qualsiasi momento, come spiegato
+qui sotto.
+
 ## Installazione
 
 Scarica `skai@skorpion.xpi` dall'[ultima release](https://github.com/Endrx2008/skaifox/releases/latest)
 (firmato da Mozilla), poi in Firefox apri **Componenti aggiuntivi e temi → icona a ingranaggio → Installa
 componente aggiuntivo da file** e selezionalo. Serve Firefox 109 o successivo.
 
-Apri o chiudi la barra laterale con il pulsante 🦂 nella barra degli strumenti, oppure **Visualizza →
+Apri o chiudi la barra laterale con il pulsante di SKAI nella barra degli strumenti (l'icona dello scorpione), oppure **Visualizza →
 Barra laterale → SKAI**. La barra laterale parla la lingua di Firefox (italiano o inglese); SKAI risponde
 nella lingua in cui scrivi.
 
@@ -48,7 +55,7 @@ appunto dello scambio nelle sue note (`plugins/skaifox/`), che le altre app poss
 
 Un componente di Firefox non può leggere file da solo, quindi serve il piccolo pacchetto **skaifox-memory**
 (`skaifox-memory_<versione>_all.deb` nella release, `packaging/arch/PKGBUILD` per Arch, oppure
-`sudo sh native/install.sh`): vedi [native/README.md](native/README.md). Per scrivere nella memoria l'utente
+`sudo sh native/install.sh`): vedi [native/README.it.md](native/README.it.md). Per scrivere nella memoria l'utente
 deve essere nel gruppo `skai`. Senza il pacchetto o senza sk_notes il componente funziona come prima; se manca il pacchetto lo dice una volta nel pannello.
 
 ## Sviluppo

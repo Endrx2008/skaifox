@@ -2,7 +2,7 @@
 
 SKAI_ Memory (`/var/lib/skai/SKAI_ Memory`, installed with **sk_notes**) is the memory shared by every SKAI
 app. A Firefox add-on cannot read files on its own, so it uses this small program, a *native messaging
-host*: Firefox starts it when the add-on `skai@skorpion` needs the memory.
+host*: Firefox starts it when the add-on `skai@skorpion` needs the memory. *Italiano: [README.it.md](README.it.md).*
 
 * **Before an answer:** SKAI looks up what the other SKAI apps know about your message and gives it to the model.
 * **After an answer:** a short record of the exchange is kept in `plugins/skaifox/chat-<date>.md`.

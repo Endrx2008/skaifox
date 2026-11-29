@@ -4,13 +4,19 @@ A Firefox add-on of [Skorpion OS](https://github.com/Endrx2008/skorpion_os): **S
 can search the web, open and read pages and run small workflows of tabs for you.
 *Italiano: [README.it.md](README.it.md).*
 
+## Versions in Skorpion OS
+
+Skorpion OS includes this add-on, but each ISO carries the version that was ready when the ISO was built,
+so the one in this repository may be newer. The updates reach Skorpion OS with its next version; you
+can also install the latest release yourself at any time, as described below.
+
 ## Install
 
 Download `skai@skorpion.xpi` from the [latest release](https://github.com/Endrx2008/skaifox/releases/latest)
 (signed by Mozilla), then in Firefox open **Add-ons and themes → gear icon → Install Add-on From File**
 and select it. Needs Firefox 109 or newer.
 
-Open or close the sidebar with the 🦂 button in the toolbar, or **View → Sidebar → SKAI**. The
+Open or close the sidebar with the SKAI button in the toolbar (the scorpion icon), or **View → Sidebar → SKAI**. The
 sidebar speaks Firefox's language (English or Italian); SKAI answers in the language you write in.
 
 ## How it works
