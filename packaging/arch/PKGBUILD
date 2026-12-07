@@ -1,7 +1,7 @@
 # Maintainer: Enrico Miot (EndrX)
 # Build from a checkout of the repository: cd packaging/arch && makepkg -si
 pkgname=skaifox-memory
-pkgver=1.8.0
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="SKAI for Firefox - access to SKAI_ Memory, the memory shared by the SKAI apps"
 arch=('any')
@@ -15,6 +15,7 @@ package() {
     cd "$startdir/../.."
     install -Dm755 native/skaifox-memory-host "$pkgdir/usr/lib/skai/skaifox-memory-host"
     install -Dm644 native/skaifox_memory.json "$pkgdir/usr/lib/mozilla/native-messaging-hosts/skaifox_memory.json"
+    install -Dm644 native/skai-app.json "$pkgdir/usr/share/skorpion-suite/apps.d/skaifox.json"
     install -Dm644 native/README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

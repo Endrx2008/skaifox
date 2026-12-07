@@ -8,4 +8,5 @@ set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 install -D -m 0755 "$here/skaifox-memory-host" /usr/lib/skai/skaifox-memory-host
 install -D -m 0644 "$here/skaifox_memory.json" /usr/lib/mozilla/native-messaging-hosts/skaifox_memory.json
+install -D -m 0644 "$here/skai-app.json" /usr/share/skorpion-suite/apps.d/skaifox.json
 echo "done. SKAI_ Memory itself comes with sk_notes; to write, the user must be in the group 'skai'."

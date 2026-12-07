@@ -43,12 +43,10 @@ errorClose.addEventListener("click", () => {
 // INIT
 // =========================================================
 async function init() {
-  let { status, ollamaReady, model } = await browser.runtime.sendMessage({ type: "GET_STATUS" });
-  if (!ollamaReady) {
-    // The background may still be starting, or Ollama came up later: check again now.
-    ollamaReady = (await browser.runtime.sendMessage({ type: "CHECK_OLLAMA" })).ok;
-    model = (await browser.runtime.sendMessage({ type: "GET_MODEL" })).model;
-  }
+  // Every time the sidebar opens, choose the model again: SKAI Manager may have changed it
+  // (or turned the AI off), the background may still be starting, or Ollama came up later.
+  const ollamaReady = (await browser.runtime.sendMessage({ type: "CHECK_OLLAMA" })).ok;
+  const { status, model } = await browser.runtime.sendMessage({ type: "GET_STATUS" });
   updateStatusUI(status, ollamaReady);
 
   if (!ollamaReady) {

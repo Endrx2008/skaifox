@@ -1,0 +1,14 @@
+{
+  "id": "skaifox",
+  "name": "SKAI for Firefox",
+  "description": "Firefox: SKAI chat, page summaries, web search",
+  "models": ["chat"],
+  "detect": [
+    "/usr/share/skorpion/firefox/skai@skorpion.xpi",
+    "/usr/lib/mozilla/native-messaging-hosts/skaifox_memory.json"
+  ],
+  "managed_storage": {
+    "extension_id": "skai@skorpion",
+    "dirs": ["~/.mozilla/managed-storage"]
+  }
+}

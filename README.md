@@ -37,11 +37,15 @@ Tabs opened by SKAI are grouped by topic (at most 10).
 
 ## SKAI
 
-The add-on talks to the local Ollama (`http://localhost:11434`) and uses the installed model with the most
-parameters. Without Ollama or a model the sidebar shows the same "AI features are disabled" message as
-every SKAI tool. There is no time limit on an answer: a slow model only gets a notice and a **Stop** button.
+The add-on talks to the local Ollama (`http://localhost:11434`). It has no model selector: the model is
+chosen only in SKAI Manager (Alt + F9), which also switches the SKAI features on and off. SKAI Manager writes
+its choice in the managed storage of Firefox (`~/.mozilla/managed-storage/skai@skorpion.json`), the add-on
+reads it when Firefox starts: after a change in SKAI Manager, close and reopen Firefox. Without a choice
+(no such file) the add-on picks the installed chat model with the most parameters, never an embedding model.
+Without Ollama, without a model or with the AI turned off the sidebar shows the same "AI features are disabled"
+message as every SKAI tool. There is no time limit on an answer: a slow model only gets a notice and a **Stop** button.
 Nothing leaves the computer except the searches and pages you or SKAI open. In Skorpion OS Ollama and its
-model come from the SKAI setup wizard, and SKAI Manager (Alt + F9) changes them.
+model come from the SKAI setup wizard.
 
 ## Shared memory (SKAI_ Memory)
 
@@ -78,7 +82,7 @@ example `npx web-ext sign --channel=unlisted` with your addons.mozilla.org API k
 | `src/content/content.js` | reads the pages |
 | `src/sidebar/` | the sidebar |
 | `_locales/en`, `_locales/it` | the texts of the add-on |
-| `native/` | the native messaging host `skaifox-memory-host` and its Firefox manifest |
+| `native/` | the native messaging host `skaifox-memory-host`, its Firefox manifest and `skai-app.json` (the SKAI Manager descriptor) |
 | `tools/build_xpi.py` | builds the `.xpi` |
 | `tools/build_deb.sh`, `packaging/arch/` | build the `skaifox-memory` package (Debian / Arch) |
 

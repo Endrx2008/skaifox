@@ -26,7 +26,7 @@ browser.browserAction.onClicked.addListener(async () => {
 // INIT: the AI is ready only when Ollama answers AND has a model
 // =========================================================
 async function refreshAI() {
-  const hasModel = await loadBiggestModel();
+  const hasModel = await loadModel();
   state.ollamaReady = hasModel && await checkOllamaHealth();
   return state.ollamaReady;
 }
@@ -68,7 +68,7 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       refreshAI().then(ok => sendResponse({ ok }));
       return true;
     case "RELOAD_MODEL":
-      // Choose the model again (useful after the user installed another one)
+      // Choose the model again (SKAI Manager changed it, or the user installed another one)
       refreshAI().then(() => sendResponse({ model: OLLAMA_MODEL }));
       return true;
     case "GET_MODEL":
@@ -84,7 +84,8 @@ browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 // USER MESSAGES
 // =========================================================
 async function handleUserMessage(text, pageContext = null) {
-  if (!state.ollamaReady && !(await refreshAI())) {
+  // The model is chosen again for every request: a change in SKAI Manager counts at once.
+  if (!(await refreshAI())) {
     broadcast({ type: "AI_ERROR", message: t("aiUnavailable"), unavailable: true });
     const err = new Error(t("aiUnavailable"));
     err.unavailable = true;

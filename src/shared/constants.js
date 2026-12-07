@@ -3,7 +3,10 @@
  */
 // === SKAI for Firefox — global constants (MV2, no modules) ===
 
-const OLLAMA_BASE_URL = "http://localhost:11434";
+const DEFAULT_OLLAMA_URL = "http://localhost:11434";
+// Where Ollama answers: the default, or the ollama_host SKAI Manager wrote in
+// the managed storage (set by loadModel() in ollama.js before every request).
+let OLLAMA_BASE_URL = DEFAULT_OLLAMA_URL;
 
 // 0 = NO timeout on the answer: the request is never aborted, the model may
 // take as long as it needs. The user only gets a notice (and a Stop button).
@@ -21,9 +24,9 @@ const OLLAMA_HEALTH_TIMEOUT = 10000;
 
 const MAX_AI_TABS     = 10;
 
-// Set at start-up by loadBiggestModel(): the installed model with the most
-// parameters (details.parameter_size of /api/tags), like every SKAI tool.
-// Empty while no model is known.
+// Set by loadModel() (ollama.js) at start-up and again before every request:
+// the chat model chosen in SKAI Manager, or the installed chat model with the
+// most parameters. Empty while no model is known or the AI is turned off.
 let OLLAMA_MODEL = "";
 
 const SYSTEM_PROMPT = `

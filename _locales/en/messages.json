@@ -3,7 +3,7 @@
     "message": "SKAI"
   },
   "extDescription": {
-    "message": "SKAI, the local AI of Skorpion OS, in a Firefox sidebar: searches the web, opens and reads pages for you (Ollama, the installed model with the most parameters)."
+    "message": "SKAI, the local AI of Skorpion OS, in a Firefox sidebar: searches the web, opens and reads pages for you (Ollama; the model is chosen in SKAI Manager)."
   },
   "actionTitle": {
     "message": "Open/close SKAI"

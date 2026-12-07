@@ -3,7 +3,8 @@
 # Licensed under GNU GPL v3 or later — see the LICENSE file or <https://www.gnu.org/licenses/>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Build dist/skaifox-memory_<version>_all.deb: the program that lets SKAI for Firefox use SKAI_ Memory.
-# Installs /usr/lib/skai/skaifox-memory-host and its Firefox manifest in /usr/lib/mozilla/native-messaging-hosts.
+# Installs /usr/lib/skai/skaifox-memory-host and its Firefox manifest in /usr/lib/mozilla/native-messaging-hosts,
+# and the descriptor that lists the add-on in SKAI Manager (/usr/share/skorpion-suite/apps.d/skaifox.json).
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
@@ -11,9 +12,10 @@ VERSION=$(python3 -c 'import json;print(json.load(open("manifest.json"))["versio
 STAGE="$ROOT/build/deb/skaifox-memory_${VERSION}_all"
 rm -rf "$STAGE"
 install -d -m 755 "$STAGE/DEBIAN" "$STAGE/usr/lib/skai" "$STAGE/usr/lib/mozilla/native-messaging-hosts" \
-                  "$STAGE/usr/share/doc/skaifox-memory"
+                  "$STAGE/usr/share/skorpion-suite/apps.d" "$STAGE/usr/share/doc/skaifox-memory"
 install -m 755 native/skaifox-memory-host "$STAGE/usr/lib/skai/"
 install -m 644 native/skaifox_memory.json "$STAGE/usr/lib/mozilla/native-messaging-hosts/"
+install -m 644 native/skai-app.json "$STAGE/usr/share/skorpion-suite/apps.d/skaifox.json"
 install -m 644 native/README.md "$STAGE/usr/share/doc/skaifox-memory/"
 cat > "$STAGE/usr/share/doc/skaifox-memory/copyright" <<TXT
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/

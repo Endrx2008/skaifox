@@ -12,6 +12,7 @@ host*: Firefox starts it when the add-on `skai@skorpion` needs the memory. *Ital
 |---|---|
 | `skaifox-memory-host` | `/usr/lib/skai/skaifox-memory-host` |
 | `skaifox_memory.json` | `/usr/lib/mozilla/native-messaging-hosts/skaifox_memory.json` |
+| `skai-app.json` | `/usr/share/skorpion-suite/apps.d/skaifox.json` (lists the add-on in SKAI Manager, which then writes the model choice in `~/.mozilla/managed-storage/skai@skorpion.json`) |
 
 Install: the `skaifox-memory_<version>_all.deb` of the release (Debian), `packaging/arch/PKGBUILD` (Arch), or
 `sudo sh native/install.sh` from a checkout. To write in the memory the user must be in the group `skai`

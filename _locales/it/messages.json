@@ -3,7 +3,7 @@
     "message": "SKAI"
   },
   "extDescription": {
-    "message": "SKAI, l'IA locale di Skorpion OS, in una barra laterale di Firefox: cerca sul web, apre e legge pagine al posto tuo (Ollama, il modello installato con più parametri)."
+    "message": "SKAI, l'IA locale di Skorpion OS, in una barra laterale di Firefox: cerca sul web, apre e legge pagine al posto tuo (Ollama; il modello si sceglie in SKAI Manager)."
   },
   "actionTitle": {
     "message": "Apri/chiudi SKAI"

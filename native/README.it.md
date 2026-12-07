@@ -13,6 +13,7 @@ della memoria. *English: [README.md](README.md).*
 |---|---|
 | `skaifox-memory-host` | `/usr/lib/skai/skaifox-memory-host` |
 | `skaifox_memory.json` | `/usr/lib/mozilla/native-messaging-hosts/skaifox_memory.json` |
+| `skai-app.json` | `/usr/share/skorpion-suite/apps.d/skaifox.json` (elenca il componente in SKAI Manager, che poi scrive la scelta del modello in `~/.mozilla/managed-storage/skai@skorpion.json`) |
 
 Installazione: il file `skaifox-memory_<version>_all.deb` della release (Debian), `packaging/arch/PKGBUILD`
 (Arch), oppure `sudo sh native/install.sh` dai sorgenti. Per scrivere nella memoria l'utente deve essere nel

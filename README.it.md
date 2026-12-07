@@ -39,12 +39,15 @@ Le schede aperte da SKAI sono raggruppate per argomento (al massimo 10).
 
 ## SKAI
 
-Il componente parla con Ollama in locale (`http://localhost:11434`) e usa il modello installato con più
-parametri. Senza Ollama o senza un modello la barra laterale mostra lo stesso messaggio «Le funzioni IA sono
-disattivate» di tutti gli strumenti SKAI. Una risposta non ha limiti di tempo: se il modello è lento compare
+Il componente parla con Ollama in locale (`http://localhost:11434`). Non ha un selettore del modello: il
+modello si sceglie solo in SKAI Manager (Alt + F9), che accende e spegne anche le funzioni SKAI. SKAI Manager
+scrive la scelta nell'archivio gestito di Firefox (`~/.mozilla/managed-storage/skai@skorpion.json`) e il
+componente la legge all'avvio di Firefox: dopo una modifica in SKAI Manager chiudi e riapri Firefox. Senza
+una scelta (file assente) il componente usa il modello di chat installato con più parametri, mai un modello
+di embedding. Senza Ollama, senza un modello o con l'IA disattivata la barra laterale mostra lo stesso
+messaggio «Le funzioni IA sono disattivate» di tutti gli strumenti SKAI. Una risposta non ha limiti di tempo: se il modello è lento compare
 solo un avviso con il pulsante **Interrompi**. Dal computer escono solo le ricerche e le pagine che apri tu o
-SKAI. In Skorpion OS Ollama e il modello arrivano dalla procedura guidata di SKAI, e SKAI Manager
-(Alt + F9) li cambia.
+SKAI. In Skorpion OS Ollama e il modello arrivano dalla procedura guidata di SKAI.
 
 ## Memoria condivisa (SKAI_ Memory)
 
@@ -81,7 +84,7 @@ esempio `npx web-ext sign --channel=unlisted` con le tue chiavi API di addons.mo
 | `src/content/content.js` | legge le pagine |
 | `src/sidebar/` | la barra laterale |
 | `_locales/en`, `_locales/it` | i testi del componente |
-| `native/` | il programma nativo `skaifox-memory-host` e il suo manifest per Firefox |
+| `native/` | il programma nativo `skaifox-memory-host`, il suo manifest per Firefox e `skai-app.json` (il descrittore per SKAI Manager) |
 | `tools/build_xpi.py` | crea il `.xpi` |
 | `tools/build_deb.sh`, `packaging/arch/` | creano il pacchetto `skaifox-memory` (Debian / Arch) |
 
