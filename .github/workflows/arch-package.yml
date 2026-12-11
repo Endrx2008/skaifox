@@ -1,0 +1,60 @@
+# Builds skaifox-memory for Arch (Skorpion OS Mantis) with makepkg in an Arch
+# container and attaches it to the release, next to the .deb and the .xpi.
+# SKAI Manager installs it from there on Arch, the .deb on Debian.
+# Runs when a release is published; "Run workflow" adds it to an existing one.
+name: Arch package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag that gets the Arch package (e.g. v1.9.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Tools
+        run: pacman -Syu --noconfirm --needed git github-cli
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Same version as the add-on
+        run: |
+          add_on=$(grep -o '"version": *"[^"]*"' manifest.json | cut -d'"' -f4)
+          pkg=$(sed -n 's/^pkgver=//p' packaging/arch/PKGBUILD)
+          echo "manifest.json $add_on, PKGBUILD $pkg"
+          test "$add_on" = "$pkg"
+
+      - name: makepkg
+        run: |
+          useradd -m builder
+          chown -R builder: "$GITHUB_WORKSPACE"
+          su builder -c "cd '$GITHUB_WORKSPACE/packaging/arch' && makepkg --nodeps --noconfirm"
+          ls -l packaging/arch/*.pkg.tar.zst
+
+      - name: Contents
+        run: |
+          pkg=$(ls packaging/arch/skaifox-memory-*-any.pkg.tar.zst)
+          bsdtar -tf "$pkg"
+          for f in usr/lib/skai/skaifox-memory-host \
+                   usr/lib/mozilla/native-messaging-hosts/skaifox_memory.json \
+                   usr/share/skorpion-suite/apps.d/skaifox.json; do
+            bsdtar -tf "$pkg" | grep -qx "$f" || { echo "missing: $f"; exit 1; }
+          done
+
+      - name: Attach to the release
+        run: gh release upload "$TAG" packaging/arch/skaifox-memory-*-any.pkg.tar.zst --clobber
