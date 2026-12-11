@@ -14,7 +14,8 @@ host*: Firefox starts it when the add-on `skai@skorpion` needs the memory. *Ital
 | `skaifox_memory.json` | `/usr/lib/mozilla/native-messaging-hosts/skaifox_memory.json` |
 | `skai-app.json` | `/usr/share/skorpion-suite/apps.d/skaifox.json` (lists the add-on in SKAI Manager, which then writes the model choice in `~/.mozilla/managed-storage/skai@skorpion.json`) |
 
-Install: the `skaifox-memory_<version>_all.deb` of the release (Debian), `packaging/arch/PKGBUILD` (Arch), or
+Install: the `skaifox-memory_<version>_all.deb` of the release (Debian), its
+`skaifox-memory-<version>-1-any.pkg.tar.zst` (Arch: `sudo pacman -U`), `packaging/arch/PKGBUILD`, or
 `sudo sh native/install.sh` from a checkout. To write in the memory the user must be in the group `skai`
 (`sudo usermod -aG skai <user>`, then log in again). Without the host or without sk_notes the add-on works
 exactly as before, just without the shared memory (when the host is missing the panel says so once).
