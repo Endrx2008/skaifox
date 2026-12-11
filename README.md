@@ -55,8 +55,8 @@ apps know about your message (for example an appointment SKAI saw in sk_mail); a
 short record of the exchange in its own notes (`plugins/skaifox/`), which the other apps can read.
 
 A Firefox add-on cannot read files by itself, so this needs the small package **skaifox-memory**
-(`skaifox-memory_<version>_all.deb` in the release, `packaging/arch/PKGBUILD` for Arch, or
-`sudo sh native/install.sh`): see [native/README.md](native/README.md). To write in the memory the user must
+(`skaifox-memory_<version>_all.deb` in the release for Debian, `skaifox-memory-<version>-1-any.pkg.tar.zst`
+for Arch, `packaging/arch/PKGBUILD` to build it yourself, or `sudo sh native/install.sh`): see [native/README.md](native/README.md). To write in the memory the user must
 be in the group `skai`. Without the package or without sk_notes the add-on works exactly as before; a missing package is said once in the panel.
 
 ## Development
@@ -85,6 +85,7 @@ example `npx web-ext sign --channel=unlisted` with your addons.mozilla.org API k
 | `native/` | the native messaging host `skaifox-memory-host`, its Firefox manifest and `skai-app.json` (the SKAI Manager descriptor) |
 | `tools/build_xpi.py` | builds the `.xpi` |
 | `tools/build_deb.sh`, `packaging/arch/` | build the `skaifox-memory` package (Debian / Arch) |
+| `.github/workflows/arch-package.yml` | builds the Arch package with makepkg and attaches it to each release |
 
 ## License
 
