@@ -1,2 +1,6 @@
 dist/
 build/
+# makepkg (packaging/arch)
+packaging/arch/pkg/
+packaging/arch/src/
+*.pkg.tar.zst
